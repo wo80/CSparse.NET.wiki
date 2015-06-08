@@ -1,4 +1,4 @@
-# Creating a SparseLU factorization
+This example shows how to create a sparse LU factorization:
 
 ```c#
 using System;
