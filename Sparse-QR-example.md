@@ -1,24 +1,18 @@
 This example shows how to create a sparse QR factorization:
 
 ```c#
-using System;
 using CSparse;
 using CSparse.Double;
 using CSparse.Double.Factorization;
 using CSparse.IO;
-using CSparse.Ordering;
-using CSparse.Storage;
+using System;
 
 public static class Example
 {
-    public static bool Solve(string fileName)
+    public static bool Solve(string filePath)
     {
         // Load matrix from a file.
-        var reader = new MatrixMarketReader<double>(fileName);
-        var storage = reader.ReadMatrix();
-
-        // Convert from coordinate to CSC storage.
-        var A = Converter.ToCompressedColumnStorage(storage);
+        var A = MatrixMarketReader.ReadMatrix<double>(filePath);
 
         int m = A.RowCount;
         int n = A.ColumnCount;
