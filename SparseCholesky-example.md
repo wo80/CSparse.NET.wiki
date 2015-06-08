@@ -1,4 +1,4 @@
-This example shows how to create a SparseCholesky factorization:
+This example shows how to create a sparse Cholesky factorization:
 
 ```c#
 using System;
