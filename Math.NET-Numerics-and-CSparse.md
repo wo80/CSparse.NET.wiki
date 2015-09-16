@@ -4,7 +4,7 @@ One difficulty you will face, is that Math.NET and CSparse use different storage
 
 So the approach which immediately comes to mind, is to transpose the Math.NET matrix and feed the storage data to the CSparse solver routines. This involves allocating memory for the transposed matrix, and as you will see in a moment, there's an easy way to avoid this.
 
-I will now present a convenient approach, which closely follows the design of Math.NET's dense solvers (only the LU case will be covered here).
+I will now present a convenient approach, which closely follows the design of Math.NET's dense solvers (only the LU case will be covered here). Two classes will be introduced: `SparseLU`, which wraps the CSparse implementation, and `SparseMatrixExtensions`, which will add extension methods to Math.NET's `SparseMatrix` class.
 
 **SparseLU.cs**
 
@@ -125,7 +125,7 @@ namespace MathNet.Numerics.LinearAlgebra.Double
         /// Compute the sparse LU factorization for given matrix.
         /// </summary>
         /// <param name="matrix">The matrix to factorize.</param>
-        /// <param name="ordering">The column ordering method to use.</param>
+        /// <param name="tol">Partial pivoting tolerance (form 0.0 to 1.0).</param>
         /// <returns></returns>
         public static LU SparseLU(this SparseMatrix matrix, double tol = 1.0)
         {
