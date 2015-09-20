@@ -2,9 +2,15 @@
 
 One difficulty you will face, is that Math.NET and CSparse use different storage schemes. While Math.NET uses _Compressed Sparse Row_ storage (CSR), CSparse uses _Compressed Sparse Column_ storage (CSC). Both schemes are closely related: If a sparse matrix is stored as CSR, its transpose will be the original matrix represented in CSC.
 
-So the approach which immediately comes to mind, is to transpose the Math.NET matrix and feed the storage data to the CSparse solver routines. This involves allocating memory for the transposed matrix, and as you will see in a moment, there's an easy way to avoid this.
+So the approach which immediately comes to mind, is to transpose the Math.NET matrix and feed the storage data to the CSparse solver routines. This is a valid approach, but it involves allocating memory for the transposed matrix, which you want to avoid when dealing with large matrices.
 
-I will now present a convenient approach, which closely follows the design of Math.NET's dense solvers (only the LU case will be covered here). Two classes will be introduced: `SparseLU`, which wraps the CSparse implementation, and `SparseMatrixExtensions`, which will add extension methods to Math.NET's `SparseMatrix` class.
+In CSparse.NET, you cannproceed as follows:
+
+* `SparseCholesky`: for symmetric matrices both storage schemes are equivalent, so just call the `Solve` method without transposing the storage.
+* `SparseLU`: use the `SolveTransposed` method without transposing the storage (see the example code below).
+* `SparseQR`: transpose the storage and then call the `Solve` method.
+
+I will now present a convenient approach for the LU case, which closely follows the design of Math.NET's dense solvers:
 
 **SparseLU.cs**
 
@@ -110,7 +116,7 @@ namespace MathNet.Numerics.LinearAlgebra.Double.Factorization
 }
 ```
 
-**SparseMatrixExtensions.cs**
+You could then use extension methods to extend the original `SparseMatrix` class:
 
 ```c#
 namespace MathNet.Numerics.LinearAlgebra.Double
@@ -130,19 +136,6 @@ namespace MathNet.Numerics.LinearAlgebra.Double
         public static LU SparseLU(this SparseMatrix matrix, double tol = 1.0)
         {
             return LU.Create(matrix, ColumnOrdering.MinimumDegreeAtPlusA, tol);
-        }
-
-        /// <summary>
-        /// Compute the sparse LU factorization for given matrix.
-        /// </summary>
-        /// <param name="matrix">The matrix to factorize.</param>
-        /// <param name="ordering">The column ordering method to use.</param>
-        /// <param name="tol">Partial pivoting tolerance (form 0.0 to 1.0).</param>
-        /// <returns></returns>
-        public static LU SparseLU(this SparseMatrix matrix, ColumnOrdering ordering,
-            double tol = 1.0)
-        {
-            return LU.Create(matrix, ordering, tol);
         }
     }
 }
