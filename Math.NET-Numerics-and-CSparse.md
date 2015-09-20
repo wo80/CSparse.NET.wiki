@@ -7,7 +7,7 @@ So the approach which immediately comes to mind, is to transpose the Math.NET ma
 With CSparse.NET, you can proceed as follows:
 
 * _Cholesky_: for symmetric matrices both storage schemes are equivalent, so just use the `Solve` method without transposing the storage.
-* _LU_: use the `SolveTransposed` method without transposing the storage (see the example code below).
+* _LU_: use the `SolveTranspose` method without transposing the storage (see the example code below).
 * _QR_: transpose the storage and then use the `Solve` method.
 
 I will now present a convenient approach for the LU case, which closely follows the design of Math.NET's dense solvers:
