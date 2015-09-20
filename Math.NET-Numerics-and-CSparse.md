@@ -4,15 +4,13 @@ One difficulty you will face, is that Math.NET and CSparse use different storage
 
 So the approach which immediately comes to mind, is to transpose the Math.NET matrix and feed the storage data to the CSparse solver routines. This is a valid approach, but it involves allocating memory for the transposed matrix, which you want to avoid when dealing with large matrices.
 
-In CSparse.NET, you cannproceed as follows:
+With CSparse.NET, you can then proceed as follows:
 
-* `SparseCholesky`: for symmetric matrices both storage schemes are equivalent, so just call the `Solve` method without transposing the storage.
-* `SparseLU`: use the `SolveTransposed` method without transposing the storage (see the example code below).
-* `SparseQR`: transpose the storage and then call the `Solve` method.
+* _SparseCholesky_: for symmetric matrices both storage schemes are equivalent, so just call the `Solve` method without transposing the storage.
+* _SparseLU_: use the `SolveTransposed` method without transposing the storage (see the example code below).
+* _SparseQR_: transpose the storage and then call the `Solve` method.
 
 I will now present a convenient approach for the LU case, which closely follows the design of Math.NET's dense solvers:
-
-**SparseLU.cs**
 
 ```c#
 // Extend existing namespace.
@@ -116,7 +114,7 @@ namespace MathNet.Numerics.LinearAlgebra.Double.Factorization
 }
 ```
 
-You could then use extension methods to extend the original `SparseMatrix` class:
+You can use extension methods to extend the original `SparseMatrix` class:
 
 ```c#
 namespace MathNet.Numerics.LinearAlgebra.Double
