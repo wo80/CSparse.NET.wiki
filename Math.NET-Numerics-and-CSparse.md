@@ -105,10 +105,7 @@ namespace MathNet.Numerics.LinearAlgebra.Double.Factorization
                 throw new NotSupportedException("Expected dense vector storage.");
             }
 
-            // Copy the contents of input to result.
-            Buffer.BlockCopy(b.Data, 0, x.Data, 0, b.Data.Length * Constants.SizeOfDouble);
-
-            lu.SolveTranspose(x.Data);
+            lu.SolveTranspose(b.Data, x.Data);
         }
     }
 }
