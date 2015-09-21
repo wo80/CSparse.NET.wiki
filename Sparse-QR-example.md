@@ -5,7 +5,6 @@ using CSparse;
 using CSparse.Double;
 using CSparse.Double.Factorization;
 using CSparse.IO;
-using System;
 
 public static class Example
 {
