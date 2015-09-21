@@ -20,7 +20,6 @@ public static class Example
         // Create test data.
         var x = Vector.Create(n, 1.0);
         var b = new double[m];
-        var r = new double[m];
 
         // Compute right hand side vector b.
         A.Multiply(1.0, x, 0.0, b);
@@ -30,28 +29,11 @@ public static class Example
 
         var qr = new SparseQR(A, order);
 
-        if (m == n)
-        {
-            // Solve Ax = b.
-            Vector.Copy(b, x);
-            qr.Solve(x);
-        }
-        else if (m > n)
-        {
-            // Compute min norm(Ax - b).
-            var xc = Vector.Clone(b);
-            qr.Solve(xc);
+        // Solve Ax = b (overwrite x).
+        qr.Solve(b, x);
 
-            Vector.Copy(xc, x, Math.Min(m, n));
-        }
-        else
-        {
-            return false;
-        }
-
-        // Compute residual r = b - Ax.
-        Vector.Copy(b, r);
-        A.Multiply(-1.0, x, 1.0, r);
+        // Compute residual b - Ax (overwrite b).
+        A.Multiply(-1.0, x, 1.0, b);
 
         return true;
     }
