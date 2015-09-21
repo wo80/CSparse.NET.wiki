@@ -29,7 +29,6 @@ public static class Example
         // Create test data.
         var x = Vector.Create(n, 1.0);
         var b = new double[m];
-        var r = new double[m];
 
         // Compute right hand side vector b.
         A.Multiply(1.0, x, 0.0, b);
@@ -43,13 +42,11 @@ public static class Example
         // Create LU factorization.
         var lu = new SparseLU(A, order, tolerance);
 
-        // Solve Ax = b.
-        Vector.Copy(b, x);
-        lu.Solve(x);
+        // Solve Ax = b (overwrite x).
+        lu.Solve(b, x);
 
-        // Compute residual r = b - Ax.
-        Vector.Copy(b, r);
-        A.Multiply(-1.0, x, 1.0, r);
+        // Compute residual b - Ax (overwrite b).
+        A.Multiply(-1.0, x, 1.0, b);
 
         return true;
     }
