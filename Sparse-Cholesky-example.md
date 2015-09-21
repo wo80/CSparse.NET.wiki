@@ -19,7 +19,6 @@ public static class Example
         // Create test data.
         var x = Vector.Create(n, 1.0);
         var b = new double[m];
-        var r = new double[m];
 
         // Compute right hand side vector b.
         A.Multiply(1.0, x, 0.0, b);
@@ -31,35 +30,30 @@ public static class Example
         {
             var chol = new SparseCholesky(A, order);
 
-            // Solve Ax = b.
-            Vector.Copy(b, x);
-            chol.Solve(x);
+            // Solve Ax = b (overwrite x).
+            chol.Solve(b, x);
         }
         else if (m > n)
         {
-            // WARNING: hope you know what you're doing!
             var At = A.Transpose() as CompressedColumnStorage;
             var AtA = At.Multiply(A);
 
-            var b2 = Vector.Create(b.Length, 0.0);
-            var x2 = Vector.Create(b.Length, 0.0);
+            var c = Vector.Create(n, 0.0);
 
-            At.Multiply(b, b2);
+            At.Multiply(b, c);
 
             var chol = new SparseCholesky(AtA, order);
 
-            // Solving normal equation A'Ax = A'b
-            chol.Solve(b2, x2);
-            Vector.Copy(x2, x, n);
+            // Solve normal equation A'Ax = A'b (overwrite x).
+            chol.Solve(c, x);
         }
         else
         {
             return false;
         }
 
-        // Compute residual r = b - Ax.
-        Vector.Copy(b, r);
-        A.Multiply(-1.0, x, 1.0, r);
+        // Compute residual b - Ax (overwrite b).
+        A.Multiply(-1.0, x, 1.0, b);
 
         return true;
     }
