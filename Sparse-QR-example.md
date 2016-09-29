@@ -26,7 +26,7 @@ public static class Example
         // Apply column ordering to A to reduce fill-in.
         var order = ColumnOrdering.MinimumDegreeAtA;
 
-        var qr = new SparseQR(A, order);
+        var qr = SparseQR.Create(A, order);
 
         // Solve Ax = b (overwrite x).
         qr.Solve(b, x);
