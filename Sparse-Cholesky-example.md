@@ -28,7 +28,7 @@ public static class Example
 
         if (m == n)
         {
-            var chol = new SparseCholesky(A, order);
+            var chol = SparseCholesky.Create(A, order);
 
             // Solve Ax = b (overwrite x).
             chol.Solve(b, x);
@@ -42,7 +42,7 @@ public static class Example
 
             At.Multiply(b, c);
 
-            var chol = new SparseCholesky(AtA, order);
+            var chol = SparseCholesky.Create(AtA, order);
 
             // Solve normal equation A'Ax = A'b (overwrite x).
             chol.Solve(c, x);
