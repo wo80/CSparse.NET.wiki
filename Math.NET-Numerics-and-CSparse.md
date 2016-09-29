@@ -65,7 +65,7 @@ namespace MathNet.Numerics.LinearAlgebra.Double.Factorization
             A.RowIndices = storage.ColumnIndices;
             A.Values = storage.Values;
 
-            return new SparseLU(new CSparseLU(A, ordering, tol), n);
+            return new SparseLU(CSparseLU.Create(A, ordering, tol), n);
         }
 
         /// <summary>
