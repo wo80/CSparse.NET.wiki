@@ -40,7 +40,7 @@ public static class Example
         double tolerance = 1.0;
 
         // Create LU factorization.
-        var lu = new SparseLU(A, order, tolerance);
+        var lu = SparseLU.Create(A, order, tolerance);
 
         // Solve Ax = b (overwrite x).
         lu.Solve(b, x);
