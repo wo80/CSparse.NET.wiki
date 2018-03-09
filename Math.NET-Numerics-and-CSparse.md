@@ -22,6 +22,8 @@ namespace MathNet.Numerics.LinearAlgebra.Double.Factorization
     using MathNet.Numerics.Properties;
     using System;
 
+    using SparseMatrix = MathNet.Numerics.LinearAlgebra.Double.SparseMatrix;
+
     // Create an alias for CSparse's SparseLU class.
     using CSparseLU = CSparse.Double.Factorization.SparseLU;
 
@@ -58,7 +60,7 @@ namespace MathNet.Numerics.LinearAlgebra.Double.Factorization
             var storage = (SparseCompressedRowMatrixStorage<double>)matrix.Storage;
 
             // Create CSparse matrix.
-            var A = new CompressedColumnStorage(n, n);
+            var A = new CSparse.Double.SparseMatrix(n, n);
 
             // Assign storage arrays.
             A.ColumnPointers = storage.RowPointers;
