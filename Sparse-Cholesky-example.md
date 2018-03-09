@@ -35,7 +35,7 @@ public static class Example
         }
         else if (m > n)
         {
-            var At = A.Transpose() as CompressedColumnStorage;
+            var At = A.Transpose();
             var AtA = At.Multiply(A);
 
             var c = Vector.Create(n, 0.0);
