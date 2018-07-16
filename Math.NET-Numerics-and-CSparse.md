@@ -1,4 +1,4 @@
-[Math.NET Numerics](https://github.com/mathnet/mathnet-numerics) (version 3.x) doesn't provide any direct solvers for sparse matrices. On this page you will learn how to solve large systems in Math.NET Numerics using CSparse.
+[Math.NET Numerics](https://github.com/mathnet/mathnet-numerics) (version 4.x) doesn't provide any direct solvers for sparse matrices. On this page you will learn how to solve large systems in Math.NET Numerics using CSparse.
 
 One difficulty you will face, is that Math.NET and CSparse use different storage schemes. While Math.NET uses _Compressed Sparse Row_ storage (CSR), CSparse uses _Compressed Sparse Column_ storage (CSC). Both schemes are closely related: If a sparse matrix is stored as CSR, its transpose will be the original matrix represented in CSC.
 
