@@ -16,18 +16,18 @@ I will now present a convenient approach for the LU case, which closely follows 
 // Extend existing namespace.
 namespace MathNet.Numerics.LinearAlgebra.Double.Factorization
 {
-    using CSparse;
-    using CSparse.Double;
+    using MathNet.Numerics.LinearAlgebra.Factorization;
     using MathNet.Numerics.LinearAlgebra.Storage;
     using MathNet.Numerics.Properties;
     using System;
 
-    using SparseMatrix = MathNet.Numerics.LinearAlgebra.Double.SparseMatrix;
-
     // Create an alias for CSparse's SparseLU class.
     using CSparseLU = CSparse.Double.Factorization.SparseLU;
 
-    public class SparseLU
+    // Create an alias for CSparse's SparseMatrix class.
+    using CSparseMatrix = CSparse.Double.SparseMatrix;
+
+    public class SparseLU : ISolver<double>
     {
         int n;
         CSparseLU lu;
@@ -45,7 +45,7 @@ namespace MathNet.Numerics.LinearAlgebra.Double.Factorization
         /// <param name="ordering">The column ordering method to use.</param>
         /// <param name="tol">Partial pivoting tolerance (form 0.0 to 1.0).</param>
         /// <returns>Sparse LU factorization.</returns>
-        public static SparseLU Create(SparseMatrix matrix, ColumnOrdering ordering,
+        public static SparseLU Create(SparseMatrix matrix, CSparse.ColumnOrdering ordering,
             double tol = 1.0)
         {
             int n = matrix.RowCount;
@@ -60,7 +60,7 @@ namespace MathNet.Numerics.LinearAlgebra.Double.Factorization
             var storage = (SparseCompressedRowMatrixStorage<double>)matrix.Storage;
 
             // Create CSparse matrix.
-            var A = new CSparse.Double.SparseMatrix(n, n);
+            var A = new CSparseMatrix(n, n);
 
             // Assign storage arrays.
             A.ColumnPointers = storage.RowPointers;
@@ -108,6 +108,26 @@ namespace MathNet.Numerics.LinearAlgebra.Double.Factorization
             }
 
             lu.SolveTranspose(b.Data, x.Data);
+        }
+
+
+        public Vector<double> Solve(Vector<double> input)
+        {
+            var result = Vector<double>.Build.Dense(input.Count);
+
+            Solve(input, result);
+
+            return result;
+        }
+
+        public void Solve(Matrix<double> input, Matrix<double> result)
+        {
+            throw new NotImplementedException();
+        }
+
+        public Matrix<double> Solve(Matrix<double> input)
+        {
+            throw new NotImplementedException();
         }
     }
 }
