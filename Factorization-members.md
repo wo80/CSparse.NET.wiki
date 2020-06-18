@@ -1,4 +1,4 @@
-The actual members of the factorizations available in CSparse.NET are private. If you need to acces those member, for example the `L` and `U` factors of `SparseLU`, you can do this using reflection. The following code defines some extension mehtods for the `CSparse.Double.Factorization` namespace. The same could be done for the complex valued factorizations.
+The actual members of the factorizations available in CSparse.NET are private. If you need to access those member, for example the `L` and `U` factors of `SparseLU`, you can do this using reflection. The following code defines some extension mehtods for the `CSparse.Double.Factorization` namespace. The same could be done for the complex valued factorizations.
 
 ```c#
 namespace CSparse.Double.Factorization
@@ -11,6 +11,8 @@ namespace CSparse.Double.Factorization
 
     public static class ExtensionMethods
     {
+        const BindingFlags PRIVATE = BindingFlags.Instance | BindingFlags.NonPublic;
+
         /// <summary>
         /// Gets the internal Cholesky factorization data.
         /// </summary>
@@ -19,8 +21,6 @@ namespace CSparse.Double.Factorization
         /// <param name="pinv">Column and row permutation.</param>
         public static void GetFactors(this SparseCholesky chol, out SparseMatrix L, out int[] pinv)
         {
-            const BindingFlags PRIVATE = BindingFlags.Instance | BindingFlags.NonPublic;
-
             var type = chol.GetType();
 
             L = (SparseMatrix)type.GetField("L", PRIVATE).GetValue(chol);
@@ -48,8 +48,6 @@ namespace CSparse.Double.Factorization
         public static void GetFactors(this SparseLU lu, out SparseMatrix L, out SparseMatrix U,
             out int[] q, out int[] pinv)
         {
-            const BindingFlags PRIVATE = BindingFlags.Instance | BindingFlags.NonPublic;
-
             var type = lu.GetType();
 
             L = (SparseMatrix)type.GetField("L", PRIVATE).GetValue(lu);
@@ -80,8 +78,6 @@ namespace CSparse.Double.Factorization
         public static void GetFactors(this SparseQR qr, out SparseMatrix H, out SparseMatrix R,
             out double[] beta, out int[] q, out int[] pinv)
         {
-            const BindingFlags PRIVATE = BindingFlags.Instance | BindingFlags.NonPublic;
-
             var type = qr.GetType();
 
             R = (SparseMatrix)type.GetField("R", PRIVATE).GetValue(qr);
