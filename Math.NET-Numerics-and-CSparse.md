@@ -53,7 +53,7 @@ namespace MathNet.Numerics.LinearAlgebra.Double.Factorization
             // Check for proper dimensions.
             if (n != matrix.ColumnCount)
             {
-                throw new ArgumentException(Resources.MatrixMustBeSparse);
+                throw new ArgumentException(Resources.MatrixMustBeSquare);
             }
 
             // Get CSR storage.
